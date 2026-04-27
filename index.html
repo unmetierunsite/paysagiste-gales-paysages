@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gales Paysages — Paysagiste à Saint-Félix. Entretien de jardins, tonte, taille de haies, élagage, création paysagère. Devis gratuit, intervention rapide." />
+  <meta name="theme-color" content="#1F3A2F" />
+  <title>Gales Paysages — Paysagiste & entretien d'espaces verts à Saint-Félix</title>
+
+  <!--
+    ============================================================
+    TEMPLATE ONE-PAGE PAYSAGISTE / ENTRETIEN D'ESPACES VERTS
+    Compatible avec generate_sites.py
+    Variables remplacées automatiquement depuis Google Maps :
+      Gales Paysages   Nom de l'entreprise
+      09 79 68 34 64           Numéro affiché (ex: 06 12 34 56 78)
+      +33979683464      Numéro format tel: (ex: +33612345678)
+      contact@gales-paysages.fr           Adresse email
+      Les Cordiers         Rue et numéro
+      46100     Code postal
+      Saint-Félix            Ville principale
+      8h — 18h    ex: "08h00 – 18h00" ou "Fermé"
+      8h — 18h
+      8h — 18h
+      8h — 18h
+      8h — 18h
+      9h — 12h
+      Fermé (urgences)
+      Intervention à Saint-Félix et dans un rayon de 30 km (communes limitrophes et agglomération).   Liste de villes (ex: "Melun, et 30km aux alentours")
+      https://maps.google.com/maps?q=Les+Cordiers%2C+46100+Saint-F%C3%A9lix&t=&z=13&ie=UTF8&iwloc=&output=embed   URL d'embed Google Maps de l'adresse
+
+    DIRECTION ARTISTIQUE
+      Style "Premium terre & vert".
+        - Palette vert forêt profond + touches terracotta/ocre
+        - Fond crème papier, ambiance atelier/nature haut de gamme
+        - Typographie Fraunces (serif organique) + Outfit (corps)
+      Les images proviennent d'Unsplash (fallback Pexels) — elles
+      peuvent être remplacées par des photos du chantier réel.
+    ============================================================
+  -->
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts : Fraunces (serif display) + Outfit (sans body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+            sans: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            forest: {
+              950: '#10201A',
+              900: '#172B22',
+              800: '#1F3A2F',
+              700: '#2C4A3B',
+              600: '#3E5E4F',
+              500: '#557063',
+              400: '#7B9385',
+              300: '#A6B9AE',
+              200: '#CBD6CF',
+              100: '#E4EAE6',
+            },
+            moss: {
+              600: '#4E6B48',
+              500: '#6B8A5A',
+              400: '#8AA876',
+              300: '#ADC498',
+              200: '#D0DDBD',
+            },
+            clay: {
+              700: '#8A3F2A',
+              600: '#B8593E',
+              500: '#C87250',
+              400: '#D4946B',
+              300: '#E2B291',
+              200: '#EED1B8',
+              100: '#F6E5D5',
+            },
+            sand: {
+              500: '#C7B28A',
+              400: '#D9C9A7',
+              300: '#E8DCC4',
+              200: '#F0E8D5',
+              100: '#F5F1E8',
+              50:  '#FAF7F0',
+            },
+            ink: '#1A241D',
+          },
+          boxShadow: {
+            soft: '0 1px 2px rgba(26,36,29,0.06), 0 16px 40px -20px rgba(26,36,29,0.18)',
+            card: '0 1px 0 rgba(26,36,29,0.04), 0 20px 44px -24px rgba(26,36,29,0.22)',
+            ring: '0 0 0 1px rgba(31,58,47,0.12), 0 12px 30px -12px rgba(31,58,47,0.28)',
+            cta:  '0 8px 22px -8px rgba(31,58,47,0.55)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .font-display { font-family: 'Fraunces', ui-serif, Georgia, serif; font-optical-sizing: auto; }
+
+    /* Grain paper texture : overlay fixe, pointer-events-none
+       pour éviter tout repaint GPU sur scroll. */
+    .paper-grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        radial-gradient(rgba(26,36,29,0.035) 1px, transparent 1px),
+        radial-gradient(rgba(26,36,29,0.02) 1px, transparent 1px);
+      background-size: 3px 3px, 7px 7px;
+      background-position: 0 0, 1.5px 1.5px;
+      mix-blend-mode: multiply;
+    }
+
+    /* Eyebrow : label de section discret en majuscules */
+    .eyebrow {
+      font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8A3F2A;
+      font-weight: 600;
+    }
+
+    /* Petite feuille décorative devant les eyebrows */
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      margin-right: 10px;
+      vertical-align: middle;
+      opacity: 0.7;
+    }
+
+    /* Filet séparateur terracotta/vert dégradé */
+    .leaf-line {
+      height: 1px;
+      background: linear-gradient(to right,
+        transparent 0%,
+        rgba(184,89,62,0.35) 25%,
+        rgba(31,58,47,0.55) 50%,
+        rgba(107,138,90,0.35) 75%,
+        transparent 100%);
+    }
+
+    /* Apparition au chargement */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      animation: riseIn 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .reveal-1 { animation-delay: 0.05s; }
+    .reveal-2 { animation-delay: 0.15s; }
+    .reveal-3 { animation-delay: 0.25s; }
+    .reveal-4 { animation-delay: 0.35s; }
+
+    /* Halo doux vert derrière le visuel hero */
+    .forest-glow {
+      background: radial-gradient(55% 55% at 50% 50%,
+        rgba(107,138,90,0.35) 0%,
+        rgba(107,138,90,0.10) 45%,
+        rgba(107,138,90,0.00) 75%);
+      filter: blur(10px);
+    }
+
+    /* Image zoom doux au hover */
+    .img-zoom { transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .group:hover .img-zoom { transform: scale(1.06); }
+
+    /* Overlays photo */
+    .overlay-bottom {
+      background: linear-gradient(to top,
+        rgba(16,32,26,0.85) 0%,
+        rgba(16,32,26,0.40) 40%,
+        rgba(16,32,26,0) 75%);
+    }
+    .overlay-soft {
+      background: linear-gradient(to top,
+        rgba(16,32,26,0.50) 0%,
+        rgba(16,32,26,0.05) 50%,
+        rgba(16,32,26,0) 100%);
+    }
+
+    /* Transitions générales douces */
+    a, button { transition: all 220ms cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Pulse vert "dispo" */
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1);   opacity: 1; }
+      50%      { transform: scale(1.5); opacity: 0.35; }
+    }
+    .pulse-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: currentColor;
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Bouton CTA : léger "bounce" au clic */
+    .btn-primary:active, .btn-ghost:active { transform: translateY(1px); }
+
+    /* SVG "feuille" utilisé comme ornement */
+    .leaf-ornament {
+      color: #6B8A5A;
+      opacity: 0.55;
+    }
+
+    /* Tilt subtil sur les cartes services au hover */
+    .svc-card { transition: transform 400ms cubic-bezier(0.16,1,0.3,1), box-shadow 400ms; }
+    .svc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 1px 0 rgba(26,36,29,0.06), 0 30px 50px -24px rgba(26,36,29,0.28);
+    }
+
+    /* Perpetual float : badge flottant du hero (GPU-accéléré) */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: gentleFloat 5.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Shimmer discret sur le tag "Basé à [ville]" */
+    @keyframes shimmer {
+      0%   { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .shimmer-tag {
+      background-image: linear-gradient(110deg,
+        transparent 30%,
+        rgba(255,255,255,0.15) 45%,
+        rgba(255,255,255,0.25) 50%,
+        rgba(255,255,255,0.15) 55%,
+        transparent 70%);
+      background-size: 200% 100%;
+      animation: shimmer 4.8s linear infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-slow, .shimmer-tag, .pulse-dot::after, .reveal {
+        animation: none !important;
+      }
+      .reveal { opacity: 1; }
+    }
+  </style>
+</head>
+
+<body class="bg-sand-100 text-ink antialiased selection:bg-moss-300 selection:text-forest-900">
+
+  <!-- Texture papier : overlay fixé (GPU-friendly) -->
+  <div class="paper-grain-overlay" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       STICKY WRAPPER : bannière démo + top bar (restent collés en haut)
+       ================================================================ -->
+  <div class="sticky top-0 z-50">
+
+    <!-- ================================================================
+         DEMO SALES BANNER (sticky)
+         ----------------------------------------------------------------
+         Rôle : rappeler au prospect que ce site est une démo
+                et lui donner 2 points d'entrée vers toi.
+
+         Pour CUSTOMISER les liens, éditer la section CONFIG
+         dans le <script> en bas de page (ne rien changer ici).
+
+         Pour DÉSACTIVER cette bannière, supprimer ce bloc <aside>
+         ET le <script id="demo-banner-config"> en bas de page.
+         ================================================================ -->
+    <aside id="demo-banner" class="relative bg-forest-950 text-sand-100 border-b border-clay-500/40 shadow-[0_2px_8px_-2px_rgba(16,32,26,0.4)]">
+      <div class="max-w-7xl mx-auto px-4 md:px-8 h-10 md:h-11 flex items-center gap-2 md:gap-3">
+
+        <!-- Chip "DÉMO" -->
+        <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-clay-500 px-2 py-0.5 text-[10px] font-bold tracking-[0.14em] uppercase text-forest-950">
+          <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17 3c-5 0-9 4-9 9 0 2 .6 3.7 1.5 5-1.6 1.2-3.1 2.1-4.5 3l1.3 1.5c1.4-1 2.8-1.9 4.3-3 1.3.9 3 1.5 5 1.5 5 0 9-4 9-9V3h-7.6z"/>
+          </svg>
+          Démo
+        </span>
+
+        <!-- Message principal (tronqué si nécessaire) -->
+        <p class="truncate min-w-0 flex-1 text-[12px] md:text-sm text-forest-200 leading-none">
+          <span class="hidden sm:inline">Ce site a été généré pour </span><span class="font-semibold text-sand-100">Gales Paysages</span><span class="hidden md:inline text-forest-400">&nbsp;— vous souhaitez le conserver&nbsp;?</span>
+        </p>
+
+        <!-- CTA primaire : Calendly -->
+        <a id="demo-banner-calendly"
+           href="#"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-clay-500 hover:bg-clay-400 text-forest-950 font-bold px-2.5 md:px-3 h-7 md:h-7.5 text-[11px] md:text-xs whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span class="hidden sm:inline">Réserver 10 min</span>
+          <span class="sm:hidden">Appel</span>
+        </a>
+
+        <!-- CTA secondaire : Email -->
+        <a id="demo-banner-mail"
+           href="#"
+           class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-forest-600 hover:border-clay-400 hover:text-sand-100 text-forest-200 px-2.5 md:px-3 h-7 md:h-7.5 text-[11px] md:text-xs whitespace-nowrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"/>
+            <path d="m3 7 9 6 9-6"/>
+          </svg>
+          <span class="hidden sm:inline">Écrivez-nous</span>
+          <span class="sm:hidden">Mail</span>
+        </a>
+      </div>
+    </aside>
+
+  <!-- ======================= TOP BAR ======================= -->
+  <header class="bg-sand-100/85 backdrop-blur-md border-b border-forest-900/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <!-- Logo + business name -->
+      <a href="#top" class="flex items-center gap-3">
+        <span class="relative inline-flex h-10 w-10 items-center justify-center rounded-full bg-forest-800 text-moss-300 shadow-ring">
+          <!-- Leaf -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17 3c-5 0-9 4-9 9 0 2 .6 3.7 1.5 5-1.6 1.2-3.1 2.1-4.5 3l1.3 1.5c1.4-1 2.8-1.9 4.3-3 1.3.9 3 1.5 5 1.5 5 0 9-4 9-9V3h-7.6zM11 12c0-3.3 2.7-6 6-6h4v4c0 3.3-2.7 6-6 6-1.3 0-2.4-.3-3.3-.9 2-1.7 4.1-3.7 6-6l-1.3-1.2c-1.9 2.1-3.9 4.1-5.9 5.8-.3-.5-.5-1.1-.5-1.7z"/>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-display font-semibold text-forest-900 tracking-tighter text-[17px]">Gales Paysages</div>
+          <div class="text-[10px] text-forest-600 tracking-[0.2em] uppercase font-medium">Paysagiste · Saint-Félix</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm text-forest-700">
+        <a href="#services"    class="hover:text-forest-900">Services</a>
+        <a href="#realisations" class="hover:text-forest-900">Réalisations</a>
+        <a href="#zone"        class="hover:text-forest-900">Zone d'intervention</a>
+        <a href="#horaires"    class="hover:text-forest-900">Horaires</a>
+        <a href="#contact"     class="hover:text-forest-900">Contact</a>
+      </nav>
+
+      <a href="tel:+33979683464" class="btn-primary inline-flex items-center gap-2 rounded-full bg-forest-800 hover:bg-forest-700 text-sand-100 px-4 py-2 text-sm font-semibold shadow-cta">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="hidden sm:inline">09 79 68 34 64</span>
+        <span class="sm:hidden">Appeler</span>
+      </a>
+    </div>
+  </header>
+
+  </div>
+  <!-- ================================================================
+       FIN du sticky wrapper (bannière démo + top bar)
+       ================================================================ -->
+
+  <!-- ======================= HERO ======================= -->
+  <section id="top" class="relative overflow-hidden">
+    <!-- halo vert discret -->
+    <div class="absolute -top-40 -right-32 w-[640px] h-[640px] forest-glow pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 pt-14 md:pt-20 pb-16 md:pb-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+        <!-- Left: Content -->
+        <div class="lg:col-span-6">
+          <div class="reveal reveal-1 inline-flex items-center gap-2 rounded-full border border-moss-500/30 bg-moss-200/40 px-3 py-1 text-xs text-forest-800 font-medium">
+            <span class="relative inline-flex h-2 w-2 text-moss-500 pulse-dot">
+              <span class="inline-flex h-2 w-2 rounded-full bg-moss-500"></span>
+            </span>
+            Devis gratuit sous 48h · Artisan local
+          </div>
+
+          <h1 class="reveal reveal-2 font-display mt-6 text-4xl md:text-6xl font-semibold tracking-tighter leading-[1.02] text-forest-900">
+            Votre jardin,<br/>
+            <span class="italic text-clay-600">soigné</span> comme<br/>
+            il le mérite.
+          </h1>
+
+          <p class="reveal reveal-3 mt-6 text-lg text-forest-700 max-w-[56ch] leading-relaxed">
+            Gales Paysages entretient et façonne vos espaces verts à Saint-Félix et ses alentours.
+            Tonte, taille, élagage, création d'aménagements paysagers — un travail d'artisan,
+            un regard précis, un jardin qui vit.
+          </p>
+
+          <div class="reveal reveal-4 mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+            <a href="tel:+33979683464" class="btn-primary inline-flex items-center gap-3 rounded-full bg-forest-800 hover:bg-forest-700 text-sand-100 px-6 py-3.5 font-semibold shadow-cta">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              Demander un devis · 09 79 68 34 64
+            </a>
+            <a href="#services" class="btn-ghost inline-flex items-center gap-2 rounded-full border border-forest-900/15 bg-sand-50 hover:border-forest-800 hover:text-forest-900 px-5 py-3.5 text-forest-700 font-medium">
+              Voir nos prestations
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Trust markers -->
+          <div class="reveal reveal-4 mt-12 grid grid-cols-3 max-w-lg gap-6">
+            <div>
+              <div class="font-display text-3xl md:text-4xl font-semibold text-forest-900">15+</div>
+              <div class="text-xs text-forest-600 mt-1 leading-relaxed">Années<br/>d'expérience</div>
+            </div>
+            <div>
+              <div class="font-display text-3xl md:text-4xl font-semibold text-forest-900">300</div>
+              <div class="text-xs text-forest-600 mt-1 leading-relaxed">Jardins<br/>entretenus</div>
+            </div>
+            <div>
+              <div class="font-display text-3xl md:text-4xl font-semibold text-forest-900">48h</div>
+              <div class="text-xs text-forest-600 mt-1 leading-relaxed">Réponse<br/>garantie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Visual -->
+        <div class="lg:col-span-6">
+          <div class="reveal reveal-3 relative">
+            <!-- Main photo -->
+            <div class="group relative rounded-[28px] overflow-hidden shadow-card bg-forest-900">
+              <img
+                src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=1200&q=80"
+                alt="Jardin entretenu avec pelouse, massifs fleuris et haies taillées"
+                class="w-full h-[440px] md:h-[560px] object-cover img-zoom"
+                data-fb="https://images.unsplash.com/photo-1724556295135-ff92b9aa0a55?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                onerror="imgFb(this)"
+              />
+              <div class="absolute inset-0 overlay-soft pointer-events-none"></div>
+
+              <!-- Floating badge : artisan paysagiste (perpetual float)
+                   Mobile : pleine largeur en bas (la photo secondaire est cachée < md).
+                   md+    : ancré à droite — la photo secondaire occupe l'angle bas-gauche. -->
+              <div class="absolute left-5 right-5 bottom-5 md:left-auto md:max-w-[300px] rounded-2xl bg-sand-50/85 backdrop-blur-xl border border-sand-50/70 ring-1 ring-inset ring-forest-900/10 p-4 shadow-card float-slow">
+                <div class="flex items-start gap-3">
+                  <div class="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-moss-500 text-sand-50 ring-2 ring-inset ring-moss-300/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 2 3 5v6c0 5 3.8 9.7 9 11 5.2-1.3 9-6 9-11V5l-9-3zm-1 15-4-4 1.4-1.4L11 14.2l5.6-5.6L18 10l-7 7z"/>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-forest-900 leading-tight">Artisan paysagiste</div>
+                    <div class="text-xs text-forest-700 leading-relaxed mt-1">
+                      Matériel pro · Assurance décennale.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Secondary photo floating — angle bas-gauche, sans conflit avec le badge passé à droite -->
+            <div class="hidden md:block absolute -bottom-8 -left-10 w-48 h-56 rounded-2xl overflow-hidden ring-[6px] ring-sand-100 shadow-card">
+              <img
+                src="https://images.unsplash.com/photo-1724556295135-ff92b9aa0a55?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                alt="Outils de taille de haie en action"
+                class="w-full h-full object-cover"
+                data-fb="https://images.pexels.com/photos/4505164/pexels-photo-4505164.jpeg?auto=compress&cs=tinysrgb&w=600|https://picsum.photos/seed/paysagiste-tools/600/720"
+                onerror="imgFb(this)"
+              />
+            </div>
+
+            <!-- Tag décoratif "city" (shimmer discret) — top-right, équilibre la photo secondaire en bas-gauche -->
+            <div class="hidden lg:flex absolute -top-4 -right-4 items-center gap-2 rounded-full bg-clay-600 text-sand-50 px-4 py-2 text-xs font-semibold shadow-cta shimmer-tag overflow-hidden">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              Basé à Saint-Félix
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Filet séparateur -->
+    <div class="max-w-7xl mx-auto px-5 md:px-8"><div class="leaf-line"></div></div>
+  </section>
+
+  <!-- ======================= VALEURS (3 piliers) ======================= -->
+  <section class="relative">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-14 md:py-20">
+      <div class="grid md:grid-cols-3 gap-8 md:gap-12">
+        <div class="flex items-start gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-moss-200 text-forest-800">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20M2 12h20"/>
+              <circle cx="12" cy="12" r="9"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-xl font-semibold text-forest-900">Le goût du détail</div>
+            <p class="text-sm text-forest-700 mt-1.5 leading-relaxed">
+              Un jardin propre, une ligne nette, un végétal en bonne santé.
+              On travaille comme si c'était le nôtre.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-clay-100 text-clay-700">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s-8-4.5-8-11.5a8 8 0 0 1 16 0C20 17.5 12 22 12 22z"/>
+              <circle cx="12" cy="10.5" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-xl font-semibold text-forest-900">Artisan local</div>
+            <p class="text-sm text-forest-700 mt-1.5 leading-relaxed">
+              Basé à Saint-Félix, on connaît le terrain, les essences qui
+              tiennent et les contraintes du secteur.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-4">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand-300 text-forest-800">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-display text-xl font-semibold text-forest-900">Devis clair, sans surprise</div>
+            <p class="text-sm text-forest-700 mt-1.5 leading-relaxed">
+              Estimation gratuite, prix détaillé, aucune facturation cachée.
+              Vous signez en connaissance de cause.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SERVICES ======================= -->
+  <section id="services" class="relative bg-sand-50 border-y border-forest-900/10">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+
+      <div class="max-w-2xl">
+        <div class="eyebrow">Nos prestations</div>
+        <h2 class="font-display mt-4 text-4xl md:text-5xl font-semibold tracking-tighter text-forest-900 leading-[1.02]">
+          De l'entretien régulier<br/>à la <span class="italic text-clay-600">création</span> sur mesure.
+        </h2>
+        <p class="mt-5 text-forest-700 max-w-[56ch] leading-relaxed">
+          Particuliers, copropriétés, collectivités — Gales Paysages intervient
+          aussi bien pour un contrat d'entretien annuel que pour un projet
+          d'aménagement ponctuel.
+        </p>
+      </div>
+
+      <!-- Section ENTRETIEN -->
+      <div class="mt-14">
+        <div class="flex items-baseline gap-4 mb-8">
+          <span class="font-display text-clay-600 text-2xl font-semibold">01</span>
+          <h3 class="font-display text-2xl md:text-3xl font-semibold text-forest-900">Entretien d'espaces verts</h3>
+          <div class="flex-1 h-px bg-forest-900/10 ml-4"></div>
+        </div>
+
+        <!-- Grille asymétrique 5/4/3 : Tonte en feature (service d'appel) -->
+        <div class="grid md:grid-cols-12 gap-6">
+          <!-- Service 1 : Tonte (feature, md:col-span-5) -->
+          <article class="svc-card group relative md:col-span-5 rounded-2xl bg-sand-100 border border-forest-900/10 p-7 overflow-hidden">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-forest-800 text-moss-300 shadow-ring">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 20h18"/>
+                <path d="M5 20c0-4 3-7 7-7s7 3 7 7"/>
+                <path d="M8 13V6"/>
+                <path d="M12 13V3"/>
+                <path d="M16 13V7"/>
+              </svg>
+            </div>
+            <h4 class="mt-5 font-display text-xl font-semibold text-forest-900">Tonte & pelouse</h4>
+            <p class="mt-2 text-sm text-forest-700 leading-relaxed">
+              Tonte régulière, scarification, regarnissage. Une pelouse dense, verte,
+              sans mousse ni trous.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-forest-600">
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Tonte hebdomadaire ou mensuelle</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Ramassage & évacuation</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Fertilisation saisonnière</li>
+            </ul>
+          </article>
+
+          <!-- Service 2 : Taille de haies (md:col-span-4) -->
+          <article class="svc-card group relative md:col-span-4 rounded-2xl bg-sand-100 border border-forest-900/10 p-7 overflow-hidden">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-forest-800 text-moss-300 shadow-ring">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3"/>
+                <circle cx="6" cy="18" r="3"/>
+                <path d="M20 4 8.12 15.88"/>
+                <path d="M14.47 14.48 20 20"/>
+                <path d="M8.12 8.12 12 12"/>
+              </svg>
+            </div>
+            <h4 class="mt-5 font-display text-xl font-semibold text-forest-900">Taille de haies & arbustes</h4>
+            <p class="mt-2 text-sm text-forest-700 leading-relaxed">
+              Taille au cordeau, formes libres ou topiaires. On respecte le cycle
+              végétatif et la forme naturelle.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-forest-600">
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Lauriers, thuyas, charmilles, buis…</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Taille d'entretien ou de restauration</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Broyage des déchets sur place</li>
+            </ul>
+          </article>
+
+          <!-- Service 3 : Élagage (md:col-span-3) -->
+          <article class="svc-card group relative md:col-span-3 rounded-2xl bg-sand-100 border border-forest-900/10 p-7 overflow-hidden">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-forest-800 text-moss-300 shadow-ring">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v20"/>
+                <path d="M12 8 7 3"/>
+                <path d="M12 8l5-5"/>
+                <path d="M12 14l-6-4"/>
+                <path d="M12 14l6-4"/>
+                <path d="M9 22h6"/>
+              </svg>
+            </div>
+            <h4 class="mt-5 font-display text-xl font-semibold text-forest-900">Élagage & abattage</h4>
+            <p class="mt-2 text-sm text-forest-700 leading-relaxed">
+              Éclaircissage, rabattage, démontage en rétention. Intervention
+              sécurisée sur arbres de toute taille.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-forest-600">
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Nacelle ou grimpeur selon l'accès</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Dessouchage & évacuation</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-500"></span>Assurance chantier comprise</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- Section CRÉATION -->
+      <div class="mt-16">
+        <div class="flex items-baseline gap-4 mb-8">
+          <span class="font-display text-clay-600 text-2xl font-semibold">02</span>
+          <h3 class="font-display text-2xl md:text-3xl font-semibold text-forest-900">Création paysagère</h3>
+          <div class="flex-1 h-px bg-forest-900/10 ml-4"></div>
+        </div>
+
+        <!-- Grille asymétrique 4/3/5 : proportions inversées vs entretien -->
+        <div class="grid md:grid-cols-12 gap-6">
+          <!-- Service 4 : Aménagement (md:col-span-4) -->
+          <article class="svc-card group relative md:col-span-4 rounded-2xl bg-forest-800 text-sand-100 p-7 overflow-hidden">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-clay-600 text-sand-50">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/>
+                <path d="M5 21V10l7-5 7 5v11"/>
+                <path d="M9 21v-6h6v6"/>
+              </svg>
+            </div>
+            <h4 class="mt-5 font-display text-xl font-semibold">Aménagement de jardin</h4>
+            <p class="mt-2 text-sm text-sand-100/80 leading-relaxed">
+              De la conception au végétal planté : massifs, pelouse, allées,
+              gazon synthétique, paillage décoratif.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-sand-100/70">
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Plan 3D et sélection végétale</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Préparation du sol & plantations</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Suivi après installation</li>
+            </ul>
+          </article>
+
+          <!-- Service 5 : Terrasse & clôture (md:col-span-3) -->
+          <article class="svc-card group relative md:col-span-3 rounded-2xl bg-forest-800 text-sand-100 p-7 overflow-hidden">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-clay-600 text-sand-50">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="9" width="18" height="12" rx="1"/>
+                <path d="M3 13h18"/>
+                <path d="M3 17h18"/>
+                <path d="M7 9V5"/>
+                <path d="M17 9V5"/>
+              </svg>
+            </div>
+            <h4 class="mt-5 font-display text-xl font-semibold">Terrasse & clôture</h4>
+            <p class="mt-2 text-sm text-sand-100/80 leading-relaxed">
+              Pose de terrasse bois ou composite, dalles sur plots, clôtures
+              rigides, panneaux bois — proprement finies.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-sand-100/70">
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Bois exotique, composite, pierre</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Clôture rigide, bois, gabion</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Portails & portillons sur mesure</li>
+            </ul>
+          </article>
+
+          <!-- Service 6 : Arrosage automatique (feature création, md:col-span-5) -->
+          <article class="svc-card group relative md:col-span-5 rounded-2xl bg-forest-800 text-sand-100 p-7 overflow-hidden">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-clay-600 text-sand-50">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2s-5 7-5 12a5 5 0 0 0 10 0c0-5-5-12-5-12z"/>
+              </svg>
+            </div>
+            <h4 class="mt-5 font-display text-xl font-semibold">Arrosage automatique</h4>
+            <p class="mt-2 text-sm text-sand-100/80 leading-relaxed">
+              Étude, tracé, installation et programmation. Un jardin qui
+              s'arrose tout seul, sans gaspillage.
+            </p>
+            <ul class="mt-4 space-y-1.5 text-xs text-sand-100/70">
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Goutte-à-goutte ou tuyère enterrée</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Programmateur connecté</li>
+              <li class="flex items-center gap-2"><span class="h-1 w-1 rounded-full bg-clay-400"></span>Sonde d'humidité en option</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <!-- CTA sous services -->
+      <div class="mt-14 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl bg-clay-100 border border-clay-200 p-6 md:p-8">
+        <div>
+          <div class="font-display text-xl md:text-2xl font-semibold text-forest-900">
+            Un projet ou un entretien à prévoir&nbsp;?
+          </div>
+          <p class="text-sm text-forest-700 mt-1">
+            Gales Paysages se déplace gratuitement pour établir un devis.
+          </p>
+        </div>
+        <a href="tel:+33979683464" class="btn-primary shrink-0 inline-flex items-center gap-3 rounded-full bg-forest-800 hover:bg-forest-700 text-sand-100 px-6 py-3.5 font-semibold shadow-cta">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Appeler 09 79 68 34 64
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= RÉALISATIONS / GALERIE ======================= -->
+  <section id="realisations" class="relative">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <div class="eyebrow">Réalisations</div>
+          <h2 class="font-display mt-4 text-4xl md:text-5xl font-semibold tracking-tighter text-forest-900 leading-[1.02]">
+            Chaque jardin est une <span class="italic text-clay-600">pièce unique</span>.
+          </h2>
+        </div>
+        <p class="text-forest-700 max-w-md leading-relaxed">
+          Quelques chantiers récents autour de Saint-Félix — entretien,
+          aménagement, pose de terrasse. Chaque intervention est pensée
+          pour durer.
+        </p>
+      </div>
+
+      <!-- Mosaïque 6 photos -->
+      <div class="grid grid-cols-6 gap-4 md:gap-5">
+        <!-- Photo 1 : large (colspan 4) -->
+        <div class="group col-span-6 md:col-span-4 aspect-[16/10] rounded-2xl overflow-hidden shadow-card bg-forest-900 relative">
+          <img
+            src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1400&q=80"
+            alt="Jardin paysager avec pelouse nette et massifs structurés"
+            class="w-full h-full object-cover img-zoom"
+            data-fb="https://images.pexels.com/photos/259785/pexels-photo-259785.jpeg?auto=compress&cs=tinysrgb&w=1400|https://picsum.photos/seed/paysagiste-realisation-1/1400/900"
+            onerror="imgFb(this)"
+          />
+          <div class="absolute inset-0 overlay-bottom pointer-events-none"></div>
+          <div class="absolute bottom-5 left-5 right-5 text-sand-100">
+            <div class="text-xs font-medium uppercase tracking-widest text-clay-300">Aménagement</div>
+            <div class="font-display text-2xl font-semibold mt-1">Jardin contemporain · 400 m²</div>
+          </div>
+        </div>
+
+        <!-- Photo 2 : carré -->
+        <div class="group col-span-6 md:col-span-2 aspect-[4/5] md:aspect-auto rounded-2xl overflow-hidden shadow-card bg-forest-900 relative">
+          <img
+            src="https://images.unsplash.com/photo-1598880513596-a8e4bdee7d02?auto=format&fit=crop&w=900&q=80"
+            alt="Taille de haie au cordeau"
+            class="w-full h-full object-cover img-zoom"
+            data-fb="https://images.pexels.com/photos/4505168/pexels-photo-4505168.jpeg?auto=compress&cs=tinysrgb&w=900|https://picsum.photos/seed/paysagiste-realisation-2/900/1100"
+            onerror="imgFb(this)"
+          />
+          <div class="absolute inset-0 overlay-bottom pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-sand-100">
+            <div class="text-xs font-medium uppercase tracking-widest text-clay-300">Taille</div>
+            <div class="font-display text-lg font-semibold mt-0.5">Haies de charmilles</div>
+          </div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="group col-span-3 md:col-span-2 aspect-square rounded-2xl overflow-hidden shadow-card bg-forest-900 relative">
+          <img
+            src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&w=900&q=80"
+            alt="Chemin bordé d'arbres en sous-bois"
+            class="w-full h-full object-cover img-zoom"
+            data-fb="https://images.pexels.com/photos/338936/pexels-photo-338936.jpeg?auto=compress&cs=tinysrgb&w=900|https://picsum.photos/seed/paysagiste-realisation-3/900/900"
+            onerror="imgFb(this)"
+          />
+          <div class="absolute inset-0 overlay-bottom pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-sand-100">
+            <div class="text-xs font-medium uppercase tracking-widest text-clay-300">Élagage</div>
+            <div class="font-display text-lg font-semibold mt-0.5">Chênes centenaires</div>
+          </div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="group col-span-3 md:col-span-2 aspect-square rounded-2xl overflow-hidden shadow-card bg-forest-900 relative">
+          <img
+            src="https://images.unsplash.com/photo-1574120583586-de8847ae992c?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Terrasse en bois avec bordures fleuries"
+            class="w-full h-full object-cover img-zoom"
+            data-fb="https://images.pexels.com/photos/1125130/pexels-photo-1125130.jpeg?auto=compress&cs=tinysrgb&w=900|https://picsum.photos/seed/paysagiste-realisation-4/900/900"
+            onerror="imgFb(this)"
+          />
+          <div class="absolute inset-0 overlay-bottom pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-sand-100">
+            <div class="text-xs font-medium uppercase tracking-widest text-clay-300">Terrasse</div>
+            <div class="font-display text-lg font-semibold mt-0.5">Bois composite 28 m²</div>
+          </div>
+        </div>
+
+        <!-- Photo 5 : large -->
+        <div class="group col-span-6 md:col-span-2 aspect-[4/3] rounded-2xl overflow-hidden shadow-card bg-forest-900 relative">
+          <img
+            src="https://images.unsplash.com/photo-1598902108854-10e335adac99?auto=format&fit=crop&w=900&q=80"
+            alt="Arrosage automatique dans un jardin fleuri"
+            class="w-full h-full object-cover img-zoom"
+            data-fb="https://images.pexels.com/photos/1105017/pexels-photo-1105017.jpeg?auto=compress&cs=tinysrgb&w=900|https://picsum.photos/seed/paysagiste-realisation-5/900/700"
+            onerror="imgFb(this)"
+          />
+          <div class="absolute inset-0 overlay-bottom pointer-events-none"></div>
+          <div class="absolute bottom-4 left-4 right-4 text-sand-100">
+            <div class="text-xs font-medium uppercase tracking-widest text-clay-300">Arrosage</div>
+            <div class="font-display text-lg font-semibold mt-0.5">Réseau enterré · 9 zones</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Note photos -->
+      <p class="mt-6 text-xs text-forest-500 italic">
+        Photos d'illustration. Les photos de vos chantiers personnels remplaceront celles-ci
+        une fois en production.
+      </p>
+
+    </div>
+  </section>
+
+  <!-- ======================= ZONE D'INTERVENTION ======================= -->
+  <section id="zone" class="relative bg-forest-900 text-sand-100 overflow-hidden">
+    <!-- Texture végétale subtile -->
+    <div class="absolute inset-0 opacity-[0.08] pointer-events-none"
+         style="background-image: radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px); background-size: 18px 18px;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
+        <!-- Left : texte -->
+        <div>
+          <div class="eyebrow text-clay-400">Zone d'intervention</div>
+          <h2 class="font-display mt-4 text-4xl md:text-5xl font-semibold tracking-tighter leading-[1.02]">
+            Saint-Félix et<br/>
+            <span class="italic text-clay-400">ses alentours.</span>
+          </h2>
+          <p class="mt-5 text-sand-100/75 max-w-[52ch] leading-relaxed">
+            Nous intervenons principalement à Intervention à Saint-Félix et dans un rayon de 30 km (communes limitrophes et agglomération)..
+            Vous n'êtes pas sûr de faire partie de notre secteur&nbsp;?
+            Un appel suffit pour le vérifier.
+          </p>
+
+          <!-- Adresse + contacts rapides -->
+          <div class="mt-10 grid sm:grid-cols-2 gap-5">
+            <div class="rounded-2xl border border-sand-100/15 bg-forest-800/60 p-5">
+              <div class="text-xs uppercase tracking-widest text-clay-300 font-semibold mb-2">Adresse</div>
+              <div class="text-sm text-sand-100 leading-relaxed">
+                Gales Paysages<br/>
+                Les Cordiers<br/>
+                46100 Saint-Félix
+              </div>
+            </div>
+            <div class="rounded-2xl border border-sand-100/15 bg-forest-800/60 p-5">
+              <div class="text-xs uppercase tracking-widest text-clay-300 font-semibold mb-2">Contact</div>
+              <div class="text-sm text-sand-100 leading-relaxed">
+                <a href="tel:+33979683464" class="hover:text-clay-300 block">09 79 68 34 64</a>
+                <a href="mailto:contact@gales-paysages.fr" class="hover:text-clay-300 block break-all">contact@gales-paysages.fr</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="tel:+33979683464" class="btn-primary mt-8 inline-flex items-center gap-3 rounded-full bg-clay-600 hover:bg-clay-500 text-sand-50 px-6 py-3.5 font-semibold shadow-cta">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Nous contacter
+          </a>
+        </div>
+
+        <!-- Right : carte Google Maps embed -->
+        <div class="rounded-2xl overflow-hidden border border-sand-100/15 shadow-card bg-forest-800">
+          <iframe
+            src="https://maps.google.com/maps?q=Les+Cordiers%2C+46100+Saint-F%C3%A9lix&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-[420px] md:h-[500px]"
+            style="border:0;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Carte — Gales Paysages à Saint-Félix">
+          </iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= POURQUOI NOUS / HORAIRES ======================= -->
+  <section id="horaires" class="relative">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-28">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
+        <!-- Pourquoi nous choisir -->
+        <div>
+          <div class="eyebrow">Pourquoi nous choisir</div>
+          <h2 class="font-display mt-4 text-4xl md:text-5xl font-semibold tracking-tighter text-forest-900 leading-[1.02]">
+            Un interlocuteur unique,<br/>
+            <span class="italic text-clay-600">de bout en bout.</span>
+          </h2>
+
+          <div class="mt-10 space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-moss-200 text-forest-800">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <div class="font-display text-lg font-semibold text-forest-900">Un seul artisan, du devis au résultat</div>
+                <p class="text-sm text-forest-700 mt-1 leading-relaxed">
+                  Pas de sous-traitance cachée. Le pro qui vient chez vous est le
+                  même qui pilote votre projet.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-moss-200 text-forest-800">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <div class="font-display text-lg font-semibold text-forest-900">Matériel professionnel, chantier propre</div>
+                <p class="text-sm text-forest-700 mt-1 leading-relaxed">
+                  Déchets verts évacués, terrain laissé comme il a été trouvé — mais
+                  en mieux.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-moss-200 text-forest-800">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <div class="font-display text-lg font-semibold text-forest-900">Contrat d'entretien sur mesure</div>
+                <p class="text-sm text-forest-700 mt-1 leading-relaxed">
+                  Passage mensuel, bimestriel, saisonnier — on ajuste la formule à
+                  votre jardin et à votre budget.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-moss-200 text-forest-800">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <div class="font-display text-lg font-semibold text-forest-900">Crédit d'impôt 50% (services à la personne)</div>
+                <p class="text-sm text-forest-700 mt-1 leading-relaxed">
+                  Pour les prestations d'entretien éligibles chez les particuliers,
+                  vous récupérez la moitié de la facture.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Horaires + encart -->
+        <div class="lg:pt-10">
+          <div class="rounded-[28px] bg-sand-50 border border-forest-900/10 p-8 md:p-10 shadow-card">
+            <div class="eyebrow">Horaires d'ouverture</div>
+            <h3 class="font-display mt-3 text-2xl md:text-3xl font-semibold text-forest-900">
+              Quand nous joindre.
+            </h3>
+
+            <div class="mt-8 divide-y divide-forest-900/10">
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Lundi</span>
+                <span class="font-medium text-forest-900">8h — 18h</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Mardi</span>
+                <span class="font-medium text-forest-900">8h — 18h</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Mercredi</span>
+                <span class="font-medium text-forest-900">8h — 18h</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Jeudi</span>
+                <span class="font-medium text-forest-900">8h — 18h</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Vendredi</span>
+                <span class="font-medium text-forest-900">8h — 18h</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Samedi</span>
+                <span class="font-medium text-forest-900">9h — 12h</span>
+              </div>
+              <div class="flex items-center justify-between py-3">
+                <span class="text-forest-700">Dimanche</span>
+                <span class="font-medium text-forest-900">Fermé (urgences)</span>
+              </div>
+            </div>
+
+            <div class="mt-8 rounded-xl bg-clay-100 border border-clay-200 p-4 text-sm text-forest-800 leading-relaxed">
+              <strong class="font-semibold">Bon à savoir&nbsp;:</strong> en dehors des horaires,
+              laissez-nous un message — nous rappelons sous 24h ouvrées.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT / FOOTER ======================= -->
+  <section id="contact" class="relative bg-forest-950 text-sand-100">
+    <div class="max-w-7xl mx-auto px-5 md:px-8 py-20 md:py-24">
+
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+        <div>
+          <div class="eyebrow text-clay-400">Contact</div>
+          <h2 class="font-display mt-4 text-4xl md:text-5xl font-semibold tracking-tighter leading-[1.02]">
+            Prêt à donner une nouvelle<br/>
+            <span class="italic text-clay-400">vie à votre jardin&nbsp;?</span>
+          </h2>
+          <p class="mt-5 text-sand-100/75 max-w-[52ch] leading-relaxed">
+            Décrivez-nous votre projet ou le besoin d'entretien. Gales Paysages
+            vous rappelle, planifie une visite et vous remet un devis détaillé
+            — gratuit, sans engagement.
+          </p>
+
+          <div class="mt-10 space-y-5">
+            <a href="tel:+33979683464" class="group flex items-center gap-4 rounded-2xl border border-sand-100/15 bg-forest-900/60 hover:bg-forest-900 hover:border-clay-500/50 p-5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full bg-clay-600 text-sand-50">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="text-xs uppercase tracking-widest text-clay-300 font-semibold">Téléphone</div>
+                <div class="font-display text-xl font-semibold text-sand-50 mt-0.5">09 79 68 34 64</div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sand-100/50 group-hover:text-clay-300 group-hover:translate-x-1"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+
+            <a href="mailto:contact@gales-paysages.fr" class="group flex items-center gap-4 rounded-2xl border border-sand-100/15 bg-forest-900/60 hover:bg-forest-900 hover:border-clay-500/50 p-5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full bg-clay-600 text-sand-50">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/>
+                  <path d="m22 6-10 7L2 6"/>
+                </svg>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="text-xs uppercase tracking-widest text-clay-300 font-semibold">Email</div>
+                <div class="font-display text-xl font-semibold text-sand-50 mt-0.5 truncate">contact@gales-paysages.fr</div>
+              </div>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sand-100/50 group-hover:text-clay-300 group-hover:translate-x-1"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </a>
+
+            <div class="flex items-center gap-4 rounded-2xl border border-sand-100/15 bg-forest-900/60 p-5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-full bg-clay-600 text-sand-50">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </div>
+              <div class="flex-1">
+                <div class="text-xs uppercase tracking-widest text-clay-300 font-semibold">Adresse</div>
+                <div class="text-sm text-sand-100 mt-0.5 leading-relaxed">
+                  Les Cordiers, 46100 Saint-Félix
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire de contact simple -->
+        <div class="rounded-[28px] bg-sand-100 text-forest-900 p-8 md:p-10 shadow-card">
+          <div class="font-display text-2xl font-semibold">Demander un devis gratuit</div>
+          <p class="text-sm text-forest-700 mt-2">
+            Réponse sous 24 à 48h ouvrées.
+          </p>
+
+          <form class="mt-6 space-y-4" onsubmit="event.preventDefault(); window.location.href='tel:+33979683464';">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-forest-700 uppercase tracking-widest mb-1.5" for="prenom">Prénom</label>
+                <input id="prenom" type="text" required class="w-full rounded-xl border border-forest-900/15 bg-sand-50 px-4 py-3 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/10" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-forest-700 uppercase tracking-widest mb-1.5" for="nom">Nom</label>
+                <input id="nom" type="text" required class="w-full rounded-xl border border-forest-900/15 bg-sand-50 px-4 py-3 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/10" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest-700 uppercase tracking-widest mb-1.5" for="tel">Téléphone</label>
+              <input id="tel" type="tel" required class="w-full rounded-xl border border-forest-900/15 bg-sand-50 px-4 py-3 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/10" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-forest-700 uppercase tracking-widest mb-1.5" for="message">Votre projet</label>
+              <textarea id="message" rows="4" placeholder="Tonte mensuelle, taille de haies, création d'une terrasse…" class="w-full rounded-xl border border-forest-900/15 bg-sand-50 px-4 py-3 text-sm focus:outline-none focus:border-forest-800 focus:ring-2 focus:ring-forest-800/10 resize-none"></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full inline-flex items-center justify-center gap-2 rounded-full bg-forest-800 hover:bg-forest-700 text-sand-100 px-6 py-3.5 font-semibold shadow-cta">
+              Envoyer ma demande
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <p class="text-[11px] text-forest-500 text-center leading-relaxed">
+              En cliquant, vous serez redirigé pour nous appeler directement.<br/>
+              Formulaire fonctionnel sur la version finale.
+            </p>
+          </form>
+        </div>
+
+      </div>
+
+      <!-- Separator -->
+      <div class="mt-20 leaf-line"></div>
+
+      <!-- Footer bar -->
+      <div class="mt-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 text-sm text-sand-100/60">
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-moss-500/20 text-moss-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17 3c-5 0-9 4-9 9 0 2 .6 3.7 1.5 5-1.6 1.2-3.1 2.1-4.5 3l1.3 1.5c1.4-1 2.8-1.9 4.3-3 1.3.9 3 1.5 5 1.5 5 0 9-4 9-9V3h-7.6z"/>
+            </svg>
+          </span>
+          <div>
+            <div class="text-sand-100 font-display font-semibold">Gales Paysages</div>
+            <div class="text-xs">Paysagiste à Saint-Félix · SIRET sur demande</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-6 text-xs">
+          <a href="#top" class="hover:text-clay-300">Retour en haut</a>
+          <span class="text-sand-100/30">·</span>
+          <span>© <span id="y"></span> Gales Paysages</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bouton flottant "appeler" sur mobile -->
+  <a href="tel:+33979683464" class="md:hidden fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-clay-600 hover:bg-clay-500 text-sand-50 px-5 py-3.5 font-semibold shadow-cta">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.37 1.86.72 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.33a2 2 0 0 1 2.11-.45c.88.35 1.8.59 2.74.72A2 2 0 0 1 22 16.92z"/>
+    </svg>
+    Appeler
+  </a>
+
+  <script>
+    // Année dynamique dans le footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Chaîne de fallback image : Unsplash → Pexels → picsum.photos.
+    // Attribut data-fb="URL1|URL2" = liste séparée par "|".
+    window.imgFb = function (img) {
+      var list = (img.dataset.fb || '').split('|').filter(Boolean);
+      if (list.length === 0) { img.onerror = null; return; }
+      img.src = list.shift();
+      img.dataset.fb = list.join('|');
+      if (list.length === 0) img.onerror = null;
+    };
+  </script>
+
+  <!-- ================================================================
+       DEMO BANNER — CONFIG
+       ----------------------------------------------------------------
+       SEULE partie à modifier pour faire fonctionner la bannière :
+         - CONTACT_EMAIL → adresse email qui reçoit les 2 contacts
+                           (mail "programmer un appel 10 min" + mail "intérêt prospect")
+
+       Le reste (sujet, corps du mail, nom de l'entreprise) est
+       automatiquement rempli à partir du Gales Paysages et de l'URL
+       du site de démo, pour que tu saches toujours d'où vient le contact.
+       ================================================================ -->
+  <script id="demo-banner-config">
+    (function configureDemoBanner() {
+      // =========================================================
+      //  Adresse email qui reçoit les 2 contacts (appel + intérêt)
+      // =========================================================
+      var CONTACT_EMAIL = 'unmetierunsite@gmail.com';
+      // =========================================================
+
+      var callBtn     = document.getElementById('demo-banner-calendly');
+      var interestBtn = document.getElementById('demo-banner-mail');
+      if (!callBtn || !interestBtn) return;
+
+      // Récupère le nom de l'entreprise depuis le <title>
+      // (ex: "Jardins Verts — Paysagiste & entretien d'espaces verts à Melun"
+      //  -> "Jardins Verts")
+      var titleParts = document.title.split('—');
+      var businessName = (titleParts[0] || '').trim() || 'votre entreprise';
+
+      var pageUrl = window.location.href;
+
+      // Mail 1 — Programmer un appel de 10 min
+      var callSubject = 'Appel 10 min — ' + businessName;
+      var callBody = [
+        'Bonjour,',
+        '',
+        'Je viens de consulter le site de démo pour ' + businessName + '.',
+        'Lien de la maquette : ' + pageUrl,
+        '',
+        'Je souhaite programmer un appel de 10 min pour en discuter.',
+        'Mes créneaux préférés : ',
+        '',
+        'Cordialement,'
+      ].join('\n');
+      callBtn.setAttribute('href',
+        'mailto:' + CONTACT_EMAIL
+        + '?subject=' + encodeURIComponent(callSubject)
+        + '&body='    + encodeURIComponent(callBody)
+      );
+
+      // Mail 2 — Manifester l'intérêt du prospect
+      var interestSubject = 'Intéressé(e) par le site — ' + businessName;
+      var interestBody = [
+        'Bonjour,',
+        '',
+        'J\'ai reçu le site de démo pour ' + businessName + '.',
+        'Lien de la maquette : ' + pageUrl,
+        '',
+        'Je suis intéressé(e) et je souhaite en savoir plus.',
+        '',
+        'Cordialement,'
+      ].join('\n');
+      interestBtn.setAttribute('href',
+        'mailto:' + CONTACT_EMAIL
+        + '?subject=' + encodeURIComponent(interestSubject)
+        + '&body='    + encodeURIComponent(interestBody)
+      );
+    })();
+  </script>
+
+</body>
+</html>
